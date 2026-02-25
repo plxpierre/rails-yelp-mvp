@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<h1><%= @restaurant.name %></h1>
+<p><%= @restaurant.address %></p>
+
+<h3>Reviews</h3>
+<ul>
+  <% @restaurant.reviews.each do |review| %>
+    <li><%= review.content %> - <%= review.rating %>/5</li>
+  <% end %>
+</ul>
+
+<div>
+  <%= link_to "Back to restaurants", restaurants_path %>
+
+</div>

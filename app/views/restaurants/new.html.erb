@@ -1,0 +1,23 @@
+<h1>New restaurant</h1>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+      <h1 class="mb-4">Add a new restaurant</h1>
+
+      <%= simple_form_for @restaurant do |f| %>
+        <%= f.input :name, placeholder: "Epicure" %>
+        <%= f.input :address, placeholder: "75008 Paris" %>
+        <%= f.input :phone_number, placeholder: "01 23 45 67 89" %>
+        <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+
+        <div class="d-grid gap-2 mt-4">
+          <%= f.button :submit, "Create Restaurant", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+
+      <hr>
+      <%= link_to "Back to list", restaurants_path, class: "text-secondary text-decoration-none" %>
+    </div>
+  </div>
+</div>
